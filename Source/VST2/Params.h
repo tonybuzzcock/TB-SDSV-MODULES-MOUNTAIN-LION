@@ -144,12 +144,12 @@ inline void formatParam (int index, float v, char* out)
     else if (l == kLPitch)
     {
         const double hz = sdsv::pitchHz (ch, v);
-        std::snprintf (buf, sizeof (buf), hz < 100.0 ? "%.1fHz" : "%.0fHz", hz);
+        std::snprintf (buf, sizeof (buf), hz < 99.95 ? "%.1fHz" : "%.0fHz", hz);    // decided on the rounded value
     }
     else if (l == kLKnob0 + sdsv::kDecay || l == kLTrim3 + sdsv::kDecay || l == kLTrim4 + sdsv::kDecay)
     {
         const double s = sdsv::decaySeconds (ch, v);
-        if (s < 1.0) std::snprintf (buf, sizeof (buf), "%.0fms", s * 1000.0);
+        if (s < 0.9995) std::snprintf (buf, sizeof (buf), "%.0fms", s * 1000.0);
         else std::snprintf (buf, sizeof (buf), "%.2fs", s);
     }
     else std::snprintf (buf, sizeof (buf), "%.1f", v * 10.0f);
