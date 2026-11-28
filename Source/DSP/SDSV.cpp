@@ -181,7 +181,7 @@ float Module::noise()
     return (float) ((rng >> 9) & 0xFFFF) / 32768.0f - 1.0f;
 }
 
-void Module::trigger (float velocity, const ModuleSettings& s, bool closed)
+void Module::trigger (float velocity, const ModuleSettings& s, bool closed, float semis, float decayScale)
 {
     int p = s.program < 0 ? 0 : (s.program > 3 ? 3 : s.program);
     const float* src = p == kProgFactory ? kFactory[ch] : s.prog[p];
@@ -193,8 +193,9 @@ void Module::trigger (float velocity, const ModuleSettings& s, bool closed)
     const float dyn = 0.15f + 0.85f * vel;
     const bool digital = type == kHiHat || type == kCymbal;
 
-    baseHz = kBaseHz[ch] * std::pow (2.0, (clamp01 (s.pitch) - 0.5) * 2.0);
+    baseHz = kBaseHz[ch] * std::pow (2.0, (clamp01 (s.pitch) - 0.5) * 2.0 + semis / 12.0);
     double decay = decaySeconds (ch, k[kDecay]);
+    if (decayScale < 0.999f) decay *= 0.03 + 0.97 * (decayScale < 0.0f ? 0.0 : decayScale * decayScale);
     if (type == kHiHat && closed)
     {
         const double cl = 0.06 + 0.10 * k[kDecay];
@@ -337,10 +338,16 @@ void Rack::reset()
     for (int c = 0; c < kNumModules; ++c) mod[c].reset();
 }
 
-void Rack::hit (int ch, float velocity, bool closed)
+void Rack::hit (int ch, float velocity, bool closed, float semis, float decayScale)
 {
     if (ch < 0 || ch >= kNumModules) return;
-    mod[ch].trigger (velocity, set[ch], closed);
+    mod[ch].trigger (velocity, set[ch], closed, semis, decayScale);
+}
+
+void Rack::renderModule (int ch, float* out, int n)
+{
+    if (ch < 0 || ch >= kNumModules) return;
+    mod[ch].render (out, n, set[ch]);
 }
 
 void Rack::hatPedal() { mod[kHiHatCh].choke(); }

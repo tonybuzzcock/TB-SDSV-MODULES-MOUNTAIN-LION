@@ -67,8 +67,9 @@ public:
     Module();
     void init (int ch, double sampleRate);
     void reset();
-    // velocity 0..1 (how hard the pad is hit); closed: hi-hat pedal down
-    void trigger (float velocity, const ModuleSettings& s, bool closed);
+    // velocity 0..1 (how hard the pad is hit); closed: hi-hat pedal down.
+    // semis / decayScale: the drum machine mixer's TUNE and DECAY (0 / 1 = as set)
+    void trigger (float velocity, const ModuleSettings& s, bool closed, float semis = 0.0f, float decayScale = 1.0f);
     void choke();                                       // hi-hat pedal closing on a sounding hat
     // Adds the module's mono output into out (n samples)
     void render (float* out, int n, const ModuleSettings& s);
@@ -104,7 +105,8 @@ public:
     const ModuleSettings& settings (int ch) const { return set[clampCh (ch)]; }
 
     // Strike a module; velocity 0..1. For the hi hat, closed = pedal down.
-    void hit (int ch, float velocity, bool closed = false);
+    // semis / decayScale: extra tuning and a shorter decay (the drum machine's mixer).
+    void hit (int ch, float velocity, bool closed = false, float semis = 0.0f, float decayScale = 1.0f);
     void hatPedal();                       // pedal closes: chokes an open hat
     // MIDI note -> module (General MIDI drum map); returns false if unused.
     // closed tells whether a hi-hat note is the closed one; pedal = note 44.
@@ -115,7 +117,9 @@ public:
     // Renders n samples, overwriting L and R. gains (optional): per-module
     // extra gain (the app's mixer), 0 = muted; pans (optional) override pan.
     void render (float* L, float* R, int n, const float* gains = 0, const float* pans = 0);
-    // Render only one module (mono into L and R); for track exports
+    // Adds one module's mono output into out (n samples)
+    void renderModule (int ch, float* out, int n);
+    bool moduleActive (int ch) const { return mod[clampCh (ch)].active(); }
     float meter (int ch) const { return mod[clampCh (ch)].meter(); }
     bool silent() const;
 

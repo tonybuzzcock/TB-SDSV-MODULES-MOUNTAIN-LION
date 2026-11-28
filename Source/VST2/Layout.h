@@ -37,7 +37,7 @@ namespace layout
     const double kKnobX = 136.0, kKnobY0 = 76.0, kKnobPitch = 62.0, kKnobR = 19.0;
     const double kProg2Led[2] = { 136.0, 18.0 };
     // Hi Hat and Cymbal: the SWEEP switch (up / down) next to the program 2 LED
-    const double kSweepRect[4] = { 90.0, 34.0, 24.0, 32.0 };   // x, y, w, h: top half up, bottom half down
+    const double kSweepRect[4] = { 94.0, 34.0, 22.0, 32.0 };   // x, y, w, h: top half up, bottom half down
 
     // Master panel
     const double kMasterX = kRackX + 7 * kModW, kMasterW = 1388.0 - (kRackX + 7 * kModW);

@@ -449,7 +449,7 @@ const char* const kChLabels[7] = { "CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH
         [ink set];
         line (x + kProg2Led[0] - 7.0, y + kProg2Led[1], x + kKnobX - kKnobR - 8.0, y + kProg2Led[1], 1.4);
         if (sdsv::isDigital (ch))      // the SWEEP switch sits where the bracket comes down
-            drawText ("sweep", faceFont (10.0), ink, x + kSweepRect[0] + kSweepRect[2] * 0.5, y + kSweepRect[1] + kSweepRect[3] + 8.0);
+            drawText ("sweep", faceFont (10.5), ink, x + kSweepRect[0] + kSweepRect[2] * 0.5, y + kSweepRect[1] - 8.0);
         else
             line (x + kKnobX - kKnobR - 8.0, y + kProg2Led[1], x + kKnobX - kKnobR - 8.0, y + kKnobY0 - 6.0, 1.4);
 
